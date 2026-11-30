@@ -1,15 +1,15 @@
-#include "forgewatch/core/machine_registry.hpp"
-#include "forgewatch/monitoring/alert_manager.hpp"
-#include "forgewatch/monitoring/health_monitor.hpp"
-#include "forgewatch/networking/tcp_server.hpp"
-#include "forgewatch/networking/udp_receiver.hpp"
-#include "forgewatch/processing/processing_engine.hpp"
-#include "forgewatch/simulation/fault_injector.hpp"
-#include "forgewatch/simulation/sensor_generator.hpp"
-#include "forgewatch/storage/database.hpp"
-#include "forgewatch/storage/persistence_manager.hpp"
-#include "forgewatch/ui/cli_handler.hpp"
-#include "forgewatch/ui/dashboard.hpp"
+#include "orvex/core/machine_registry.hpp"
+#include "orvex/monitoring/alert_manager.hpp"
+#include "orvex/monitoring/health_monitor.hpp"
+#include "orvex/networking/tcp_server.hpp"
+#include "orvex/networking/udp_receiver.hpp"
+#include "orvex/processing/processing_engine.hpp"
+#include "orvex/simulation/fault_injector.hpp"
+#include "orvex/simulation/sensor_generator.hpp"
+#include "orvex/storage/database.hpp"
+#include "orvex/storage/persistence_manager.hpp"
+#include "orvex/ui/cli_handler.hpp"
+#include "orvex/ui/dashboard.hpp"
 
 #include <spdlog/sinks/basic_file_sink.h>
 #include <spdlog/spdlog.h>
@@ -31,8 +31,8 @@ void handle_signal(int) {
     g_running.store(false);
 }
 
-forgewatch::simulation::FaultType parse_fault(const std::string& name) {
-    using forgewatch::simulation::FaultType;
+orvex::simulation::FaultType parse_fault(const std::string& name) {
+    using orvex::simulation::FaultType;
     if (name == "overheat") return FaultType::Overheat;
     if (name == "vibration") return FaultType::HighVibration;
     if (name == "pressure") return FaultType::PressureSurge;
@@ -43,7 +43,7 @@ forgewatch::simulation::FaultType parse_fault(const std::string& name) {
 } // namespace
 
 int main(int argc, char* argv[]) {
-    using namespace forgewatch;
+    using namespace orvex;
 
     ui::ServerOptions options;
     const ui::CliAction action = ui::handle_cli(argc, argv, options);
@@ -51,7 +51,7 @@ int main(int argc, char* argv[]) {
     if (action == ui::CliAction::ExitError) return 1;
 
     std::filesystem::create_directories("logs");
-    auto file_logger = spdlog::basic_logger_mt("forgewatch", "logs/forgewatch.log");
+    auto file_logger = spdlog::basic_logger_mt("orvex", "logs/orvex.log");
     spdlog::set_default_logger(file_logger);
     spdlog::flush_on(spdlog::level::info);
 
@@ -94,7 +94,7 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
-    spdlog::info("ForgeWatch started (TCP:{}, UDP:{}, DB:{})",
+    spdlog::info("ORVEX started (TCP:{}, UDP:{}, DB:{})",
                  options.tcp_port, options.udp_port, options.db_path);
 
     // Optional built-in simulator for quick single-command TUI demo
@@ -140,7 +140,7 @@ int main(int argc, char* argv[]) {
     });
 
     if (options.headless) {
-        std::cout << "ForgeWatch headless mode (TCP:" << options.tcp_port
+        std::cout << "ORVEX headless mode (TCP:" << options.tcp_port
                   << ", UDP:" << options.udp_port << "). Press Ctrl+C to stop.\n";
         while (g_running.load()) {
             std::this_thread::sleep_for(std::chrono::seconds(2));
@@ -166,7 +166,7 @@ int main(int argc, char* argv[]) {
     tcp_server.stop();
     engine.stop();
     persistence.stop();
-    spdlog::info("ForgeWatch shutdown complete. Persisted readings: {}",
+    spdlog::info("ORVEX shutdown complete. Persisted readings: {}",
                  persistence.persisted_readings_count());
     return 0;
 }

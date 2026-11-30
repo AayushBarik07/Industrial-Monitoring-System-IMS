@@ -1,11 +1,11 @@
 #pragma once
 
-#include "forgewatch/core/types.hpp"
+#include "orvex/core/types.hpp"
 
 #include <cstdint>
 #include <random>
 
-namespace forgewatch::simulation {
+namespace orvex::simulation {
 
 struct SimulationProfile {
     double base_temp = 55.0;
@@ -34,4 +34,4 @@ private:
     std::mt19937 rng_;
 };
 
-} // namespace forgewatch::simulation
+} // namespace orvex::simulation

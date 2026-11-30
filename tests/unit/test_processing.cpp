@@ -1,8 +1,8 @@
-#include "forgewatch/core/machine_registry.hpp"
-#include "forgewatch/monitoring/alert_manager.hpp"
-#include "forgewatch/monitoring/health_monitor.hpp"
-#include "forgewatch/processing/bounded_queue.hpp"
-#include "forgewatch/processing/processing_engine.hpp"
+#include "orvex/core/machine_registry.hpp"
+#include "orvex/monitoring/alert_manager.hpp"
+#include "orvex/monitoring/health_monitor.hpp"
+#include "orvex/processing/bounded_queue.hpp"
+#include "orvex/processing/processing_engine.hpp"
 
 #include <gtest/gtest.h>
 #include <thread>
@@ -10,7 +10,7 @@
 
 namespace {
 
-using namespace forgewatch;
+using namespace orvex;
 
 TEST(BoundedQueueTest, TryPushEnforcesCapacityAndDrops) {
     processing::BoundedQueue<int> q(3);

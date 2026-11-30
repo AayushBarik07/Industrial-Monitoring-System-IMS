@@ -1,6 +1,6 @@
-#include "forgewatch/networking/message_parser.hpp"
-#include "forgewatch/simulation/fault_injector.hpp"
-#include "forgewatch/simulation/sensor_generator.hpp"
+#include "orvex/networking/message_parser.hpp"
+#include "orvex/simulation/fault_injector.hpp"
+#include "orvex/simulation/sensor_generator.hpp"
 
 #include <arpa/inet.h>
 #include <netinet/in.h>
@@ -36,8 +36,8 @@ bool send_all(int fd, const std::uint8_t* data, std::size_t len) {
     return true;
 }
 
-forgewatch::simulation::FaultType parse_fault(const std::string& name) {
-    using forgewatch::simulation::FaultType;
+orvex::simulation::FaultType parse_fault(const std::string& name) {
+    using orvex::simulation::FaultType;
     if (name == "overheat") return FaultType::Overheat;
     if (name == "vibration") return FaultType::HighVibration;
     if (name == "pressure") return FaultType::PressureSurge;
@@ -48,7 +48,7 @@ forgewatch::simulation::FaultType parse_fault(const std::string& name) {
 } // namespace
 
 int main(int argc, char* argv[]) {
-    using namespace forgewatch;
+    using namespace orvex;
 
     std::string host = "127.0.0.1";
     std::uint16_t tcp_port = 9000;
@@ -98,7 +98,7 @@ int main(int argc, char* argv[]) {
     }
 
     if (::connect(tcp_fd, reinterpret_cast<sockaddr*>(&tcp_addr), sizeof(tcp_addr)) < 0) {
-        std::cerr << "Failed to connect to ForgeWatch TCP server at "
+        std::cerr << "Failed to connect to ORVEX TCP server at "
                   << host << ":" << tcp_port << "\n";
         ::close(tcp_fd);
         return 1;

@@ -1,5 +1,5 @@
-#include "forgewatch/ui/dashboard.hpp"
-#include "forgewatch/simulation/sensor_generator.hpp"
+#include "orvex/ui/dashboard.hpp"
+#include "orvex/simulation/sensor_generator.hpp"
 
 #include <ftxui/component/component.hpp>
 #include <ftxui/component/screen_interactive.hpp>
@@ -12,7 +12,7 @@
 #include <sstream>
 #include <thread>
 
-namespace forgewatch::ui {
+namespace orvex::ui {
 
 namespace {
 
@@ -170,7 +170,7 @@ void Dashboard::run(std::atomic<bool>& external_running) {
         if (active_tab == 0) {
             // Section 2: Machine Monitor
             if (snap.machines.empty()) {
-                body = text("No machines registered yet. Start forgewatch_sim or run with --simulate N.") | center | flex;
+                body = text("No machines registered yet. Start orvex_sim or run with --simulate N.") | center | flex;
             } else {
                 std::vector<std::vector<Element>> rows;
                 rows.push_back({
@@ -385,4 +385,4 @@ void Dashboard::run(std::atomic<bool>& external_running) {
     }
 }
 
-} // namespace forgewatch::ui
+} // namespace orvex::ui

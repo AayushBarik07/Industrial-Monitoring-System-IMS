@@ -1,12 +1,12 @@
 #pragma once
 
-#include "forgewatch/core/types.hpp"
+#include "orvex/core/types.hpp"
 
 #include <mutex>
 #include <string>
 #include <unordered_map>
 
-namespace forgewatch::simulation {
+namespace orvex::simulation {
 
 enum class FaultType {
     None,
@@ -29,4 +29,4 @@ private:
     std::unordered_map<std::string, FaultType> active_faults_;
 };
 
-} // namespace forgewatch::simulation
+} // namespace orvex::simulation

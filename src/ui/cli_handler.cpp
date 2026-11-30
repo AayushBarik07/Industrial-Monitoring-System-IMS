@@ -1,21 +1,21 @@
-#include "forgewatch/ui/cli_handler.hpp"
-#include "forgewatch/core/types.hpp"
-#include "forgewatch/storage/database.hpp"
-#include "forgewatch/storage/persistence_manager.hpp"
+#include "orvex/ui/cli_handler.hpp"
+#include "orvex/core/types.hpp"
+#include "orvex/storage/database.hpp"
+#include "orvex/storage/persistence_manager.hpp"
 
 #include <chrono>
 #include <iomanip>
 #include <iostream>
 
-namespace forgewatch::ui {
+namespace orvex::ui {
 
 namespace {
 
 void print_usage() {
     std::cout << "ORVEX - Industrial Equipment Monitoring & Fault Detection\n\n"
-              << "Usage: forgewatch [OPTIONS]\n\n"
+              << "Usage: orvex [OPTIONS]\n\n"
               << "Server Options:\n"
-              << "  --db <path>           SQLite database file (default: forgewatch.db)\n"
+              << "  --db <path>           SQLite database file (default: orvex.db)\n"
               << "  --tcp-port <port>     TCP listen port (default: 9000)\n"
               << "  --udp-port <port>     UDP listen port (default: 9001)\n"
               << "  --headless            Run without TUI dashboard (console mode)\n"
@@ -174,4 +174,4 @@ CliAction handle_cli(int argc, char* argv[], ServerOptions& options) {
     return CliAction::ExitSuccess;
 }
 
-} // namespace forgewatch::ui
+} // namespace orvex::ui

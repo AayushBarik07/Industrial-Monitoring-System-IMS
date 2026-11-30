@@ -1,7 +1,7 @@
 #pragma once
 
-#include "forgewatch/core/types.hpp"
-#include "forgewatch/monitoring/fault_detector.hpp"
+#include "orvex/core/types.hpp"
+#include "orvex/monitoring/fault_detector.hpp"
 
 #include <cstddef>
 #include <deque>
@@ -10,7 +10,7 @@
 #include <unordered_map>
 #include <vector>
 
-namespace forgewatch::monitoring {
+namespace orvex::monitoring {
 
 struct TrendConfig {
     std::size_t window_size = 6;
@@ -32,4 +32,4 @@ private:
     std::unordered_map<std::string, std::deque<core::SensorData>> history_;
 };
 
-} // namespace forgewatch::monitoring
+} // namespace orvex::monitoring

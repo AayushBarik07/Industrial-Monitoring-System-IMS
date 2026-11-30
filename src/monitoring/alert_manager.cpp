@@ -1,8 +1,8 @@
-#include "forgewatch/monitoring/alert_manager.hpp"
+#include "orvex/monitoring/alert_manager.hpp"
 
 #include <mutex>
 
-namespace forgewatch::monitoring {
+namespace orvex::monitoring {
 
 void AlertManager::set_next_id(std::uint64_t next_id) {
     std::unique_lock lock(mutex_);
@@ -136,4 +136,4 @@ std::vector<Alert> AlertManager::list_all_alerts() const {
     return alerts_;
 }
 
-} // namespace forgewatch::monitoring
+} // namespace orvex::monitoring

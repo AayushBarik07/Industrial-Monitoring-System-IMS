@@ -4,7 +4,7 @@
 
 ```mermaid
 flowchart LR
-    SIM["forgewatch_sim (TCP + UDP Clients)"] -->|"TCP :9000 (Register / Control)"| TCP["TcpServer (poll)"]
+    SIM["orvex_sim (TCP + UDP Clients)"] -->|"TCP :9000 (Register / Control)"| TCP["TcpServer (poll)"]
     SIM -->|"UDP :9001 (Telemetry JSON)"| UDP["UdpReceiver (poll)"]
 
     TCP -->|"Register"| REG["Core::MachineRegistry"]
@@ -18,7 +18,7 @@ flowchart LR
 
     WORKERS -->|"Async Enqueue"| DBQ["Storage::PersistenceManager (1 Writer Thread)"]
     ALERTS -->|"on_change"| DBQ
-    DBQ -->|"Batched Transactions (WAL)"| SQLITE[("SQLite: forgewatch.db")]
+    DBQ -->|"Batched Transactions (WAL)"| SQLITE[("SQLite: orvex.db")]
 
     REG -.->|"Immutable Snapshots"| TUI["UI::Dashboard (FTXUI)"]
     ALERTS -.->|"Immutable Snapshots"| TUI
@@ -38,7 +38,7 @@ flowchart LR
 | **Watchdog** | 1 | Marks stale machines `Offline` after 5s timeout | `MachineRegistry::mark_offline_if_stale` |
 | **Storage Writer** | 1 | Batches machine, reading, and alert writes in SQLite TXs | `queue_mutex_` + `db_.mutex()` |
 
-## 3. SQLite Schema (`forgewatch.db`)
+## 3. SQLite Schema (`orvex.db`)
 
 - **`machines`**: `id (PK)`, `name`, `type`, `location`, `health_state`, `config_json`, `registered_at`, `last_seen_at`
 - **`sensor_readings`**: `id (PK)`, `machine_id (FK)`, `timestamp_ms`, `temperature`, `vibration`, `pressure`, `rpm` + index `(machine_id, timestamp_ms DESC)`

@@ -3,7 +3,7 @@
 #include <cstdint>
 #include <string>
 
-namespace forgewatch::core {
+namespace orvex::core {
 
 enum class HealthState {
     Normal,
@@ -53,4 +53,4 @@ struct Machine {
     std::int64_t last_seen_ms = 0;
 };
 
-} // namespace forgewatch::core
+} // namespace orvex::core

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "forgewatch/core/types.hpp"
+#include "orvex/core/types.hpp"
 
 #include <cstddef>
 #include <optional>
@@ -9,7 +9,7 @@
 #include <unordered_map>
 #include <vector>
 
-namespace forgewatch::core {
+namespace orvex::core {
 
 class MachineRegistry {
 public:
@@ -28,4 +28,4 @@ private:
     std::unordered_map<std::string, Machine> machines_;
 };
 
-} // namespace forgewatch::core
+} // namespace orvex::core

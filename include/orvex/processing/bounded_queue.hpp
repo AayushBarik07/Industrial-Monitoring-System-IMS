@@ -8,7 +8,7 @@
 #include <mutex>
 #include <utility>
 
-namespace forgewatch::processing {
+namespace orvex::processing {
 
 template <typename T>
 class BoundedQueue {
@@ -88,4 +88,4 @@ private:
     std::atomic<std::uint64_t> dropped_count_{0};
 };
 
-} // namespace forgewatch::processing
+} // namespace orvex::processing

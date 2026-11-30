@@ -1,11 +1,11 @@
-#include "forgewatch/core/machine_registry.hpp"
-#include "forgewatch/core/types.hpp"
+#include "orvex/core/machine_registry.hpp"
+#include "orvex/core/types.hpp"
 
 #include <gtest/gtest.h>
 
 namespace {
 
-using namespace forgewatch::core;
+using namespace orvex::core;
 
 TEST(CoreTypesTest, HealthStateToString) {
     EXPECT_EQ(to_string(HealthState::Normal), "Normal");

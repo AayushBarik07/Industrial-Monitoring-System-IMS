@@ -1,19 +1,19 @@
 #pragma once
 
-#include "forgewatch/core/machine_registry.hpp"
-#include "forgewatch/monitoring/alert_manager.hpp"
-#include "forgewatch/networking/tcp_server.hpp"
-#include "forgewatch/networking/udp_receiver.hpp"
-#include "forgewatch/processing/processing_engine.hpp"
-#include "forgewatch/simulation/fault_injector.hpp"
-#include "forgewatch/storage/persistence_manager.hpp"
+#include "orvex/core/machine_registry.hpp"
+#include "orvex/monitoring/alert_manager.hpp"
+#include "orvex/networking/tcp_server.hpp"
+#include "orvex/networking/udp_receiver.hpp"
+#include "orvex/processing/processing_engine.hpp"
+#include "orvex/simulation/fault_injector.hpp"
+#include "orvex/storage/persistence_manager.hpp"
 
 #include <atomic>
 #include <cstddef>
 #include <cstdint>
 #include <vector>
 
-namespace forgewatch::ui {
+namespace orvex::ui {
 
 struct DashboardSnapshot {
     std::vector<core::Machine> machines;
@@ -53,4 +53,4 @@ private:
     simulation::FaultInjector* fault_injector_;
 };
 
-} // namespace forgewatch::ui
+} // namespace orvex::ui

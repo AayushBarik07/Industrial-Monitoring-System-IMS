@@ -1,6 +1,6 @@
-#include "forgewatch/storage/database.hpp"
+#include "orvex/storage/database.hpp"
 
-namespace forgewatch::storage {
+namespace orvex::storage {
 
 Database::Database(std::string path) : path_(std::move(path)) {}
 
@@ -101,4 +101,4 @@ bool Database::init_schema() {
     return execute(schema_sql);
 }
 
-} // namespace forgewatch::storage
+} // namespace orvex::storage

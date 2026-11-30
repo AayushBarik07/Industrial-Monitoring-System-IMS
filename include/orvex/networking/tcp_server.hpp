@@ -1,7 +1,7 @@
 #pragma once
 
-#include "forgewatch/core/machine_registry.hpp"
-#include "forgewatch/processing/processing_engine.hpp"
+#include "orvex/core/machine_registry.hpp"
+#include "orvex/processing/processing_engine.hpp"
 
 #include <atomic>
 #include <cstdint>
@@ -9,7 +9,7 @@
 #include <unordered_map>
 #include <vector>
 
-namespace forgewatch::networking {
+namespace orvex::networking {
 
 class TcpServer {
 public:
@@ -54,4 +54,4 @@ private:
     std::atomic<std::uint64_t> invalid_messages_{0};
 };
 
-} // namespace forgewatch::networking
+} // namespace orvex::networking

@@ -1,9 +1,9 @@
-#include "forgewatch/simulation/sensor_generator.hpp"
+#include "orvex/simulation/sensor_generator.hpp"
 
 #include <algorithm>
 #include <chrono>
 
-namespace forgewatch::simulation {
+namespace orvex::simulation {
 
 SensorGenerator::SensorGenerator(SimulationProfile profile, std::uint32_t seed)
     : profile_(profile), rng_(seed) {}
@@ -29,4 +29,4 @@ core::SensorData SensorGenerator::next_reading() {
     return data;
 }
 
-} // namespace forgewatch::simulation
+} // namespace orvex::simulation

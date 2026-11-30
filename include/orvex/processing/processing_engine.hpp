@@ -1,8 +1,8 @@
 #pragma once
 
-#include "forgewatch/core/types.hpp"
-#include "forgewatch/monitoring/health_monitor.hpp"
-#include "forgewatch/processing/bounded_queue.hpp"
+#include "orvex/core/types.hpp"
+#include "orvex/monitoring/health_monitor.hpp"
+#include "orvex/processing/bounded_queue.hpp"
 
 #include <atomic>
 #include <cstddef>
@@ -12,7 +12,7 @@
 #include <thread>
 #include <vector>
 
-namespace forgewatch::processing {
+namespace orvex::processing {
 
 struct TelemetryEvent {
     std::string machine_id;
@@ -73,4 +73,4 @@ private:
     std::atomic<std::uint64_t> max_latency_us_{0};
 };
 
-} // namespace forgewatch::processing
+} // namespace orvex::processing

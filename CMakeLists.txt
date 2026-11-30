@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(ForgeWatch VERSION 0.1.0 LANGUAGES CXX)
+project(ORVEX VERSION 0.1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -38,7 +38,7 @@ FetchContent_Declare(
 
 FetchContent_MakeAvailable(nlohmann_json spdlog ftxui googletest)
 
-add_library(forgewatch_lib STATIC
+add_library(orvex_lib STATIC
     src/core/machine_registry.cpp
     src/simulation/sensor_generator.cpp
     src/simulation/fault_injector.cpp
@@ -56,14 +56,14 @@ add_library(forgewatch_lib STATIC
     src/ui/dashboard.cpp
 )
 
-target_include_directories(forgewatch_lib
+target_include_directories(orvex_lib
     PUBLIC
         ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 
-target_compile_options(forgewatch_lib PRIVATE -Wall -Wextra -Wpedantic)
-forgewatch_apply_sanitizers(forgewatch_lib)
-target_link_libraries(forgewatch_lib
+target_compile_options(orvex_lib PRIVATE -Wall -Wextra -Wpedantic)
+orvex_apply_sanitizers(orvex_lib)
+target_link_libraries(orvex_lib
     PUBLIC
         Threads::Threads
         SQLite::SQLite3
@@ -74,24 +74,24 @@ target_link_libraries(forgewatch_lib
         ftxui::component
 )
 
-add_executable(forgewatch apps/forgewatch_server.cpp)
-target_compile_options(forgewatch PRIVATE -Wall -Wextra -Wpedantic)
-forgewatch_apply_sanitizers(forgewatch)
-target_link_libraries(forgewatch PRIVATE forgewatch_lib)
+add_executable(orvex apps/orvex_server.cpp)
+target_compile_options(orvex PRIVATE -Wall -Wextra -Wpedantic)
+orvex_apply_sanitizers(orvex)
+target_link_libraries(orvex PRIVATE orvex_lib)
 
-add_executable(forgewatch_sim apps/forgewatch_sim.cpp)
-target_compile_options(forgewatch_sim PRIVATE -Wall -Wextra -Wpedantic)
-forgewatch_apply_sanitizers(forgewatch_sim)
-target_link_libraries(forgewatch_sim PRIVATE forgewatch_lib)
+add_executable(orvex_sim apps/orvex_sim.cpp)
+target_compile_options(orvex_sim PRIVATE -Wall -Wextra -Wpedantic)
+orvex_apply_sanitizers(orvex_sim)
+target_link_libraries(orvex_sim PRIVATE orvex_lib)
 
-add_executable(forgewatch_bench tests/stress/benchmark.cpp)
-target_compile_options(forgewatch_bench PRIVATE -Wall -Wextra -Wpedantic)
-forgewatch_apply_sanitizers(forgewatch_bench)
-target_link_libraries(forgewatch_bench PRIVATE forgewatch_lib)
+add_executable(orvex_bench tests/stress/benchmark.cpp)
+target_compile_options(orvex_bench PRIVATE -Wall -Wextra -Wpedantic)
+orvex_apply_sanitizers(orvex_bench)
+target_link_libraries(orvex_bench PRIVATE orvex_lib)
 
 if(BUILD_TESTING)
     include(GoogleTest)
-    add_executable(forgewatch_tests
+    add_executable(orvex_tests
         tests/unit/test_core.cpp
         tests/unit/test_monitoring.cpp
         tests/unit/test_processing.cpp
@@ -99,8 +99,8 @@ if(BUILD_TESTING)
         tests/unit/test_storage.cpp
         tests/integration/test_pipeline.cpp
     )
-    target_compile_options(forgewatch_tests PRIVATE -Wall -Wextra -Wpedantic)
-    forgewatch_apply_sanitizers(forgewatch_tests)
-    target_link_libraries(forgewatch_tests PRIVATE forgewatch_lib GTest::gtest_main)
-    gtest_discover_tests(forgewatch_tests)
+    target_compile_options(orvex_tests PRIVATE -Wall -Wextra -Wpedantic)
+    orvex_apply_sanitizers(orvex_tests)
+    target_link_libraries(orvex_tests PRIVATE orvex_lib GTest::gtest_main)
+    gtest_discover_tests(orvex_tests)
 endif()

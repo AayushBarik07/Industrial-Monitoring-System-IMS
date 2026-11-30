@@ -1,11 +1,11 @@
-#include "forgewatch/networking/message_parser.hpp"
+#include "orvex/networking/message_parser.hpp"
 
 #include <gtest/gtest.h>
 
 namespace {
 
-using namespace forgewatch::networking;
-using namespace forgewatch::core;
+using namespace orvex::networking;
+using namespace orvex::core;
 
 TEST(MessageParserTest, ParsesValidRegisterAndTelemetry) {
     Machine m;

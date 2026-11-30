@@ -1,13 +1,13 @@
-#include "forgewatch/monitoring/alert_manager.hpp"
-#include "forgewatch/monitoring/fault_detector.hpp"
-#include "forgewatch/monitoring/trend_analyzer.hpp"
+#include "orvex/monitoring/alert_manager.hpp"
+#include "orvex/monitoring/fault_detector.hpp"
+#include "orvex/monitoring/trend_analyzer.hpp"
 
 #include <gtest/gtest.h>
 
 namespace {
 
-using namespace forgewatch::core;
-using namespace forgewatch::monitoring;
+using namespace orvex::core;
+using namespace orvex::monitoring;
 
 TEST(FaultDetectorTest, NormalReadingProducesNoFindings) {
     FaultDetector detector;

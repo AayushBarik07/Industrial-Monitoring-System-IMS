@@ -1,8 +1,8 @@
-#include "forgewatch/core/machine_registry.hpp"
+#include "orvex/core/machine_registry.hpp"
 
 #include <mutex>
 
-namespace forgewatch::core {
+namespace orvex::core {
 
 bool MachineRegistry::register_machine(const Machine& machine) {
     if (machine.id.empty()) {
@@ -83,4 +83,4 @@ std::size_t MachineRegistry::size() const {
     return machines_.size();
 }
 
-} // namespace forgewatch::core
+} // namespace orvex::core

@@ -1,4 +1,4 @@
-name: ForgeWatch CI
+name: ORVEX CI
 
 on:
   push:
@@ -37,10 +37,10 @@ jobs:
           sudo apt-get install -y cmake g++ libsqlite3-dev
 
       - name: Configure (ASan + UBSan)
-        run: cmake -S . -B build-asan -DFORGEWATCH_ENABLE_ASAN=ON
+        run: cmake -S . -B build-asan -DORVEX_ENABLE_ASAN=ON
 
       - name: Build tests
-        run: cmake --build build-asan -j$(nproc) --target forgewatch_tests
+        run: cmake --build build-asan -j$(nproc) --target orvex_tests
 
       - name: Run tests under ASan + UBSan
         run: ctest --test-dir build-asan --output-on-failure

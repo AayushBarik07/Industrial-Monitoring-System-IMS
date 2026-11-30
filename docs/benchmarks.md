@@ -2,7 +2,7 @@
 
 ## Methodology
 
-The benchmark target `forgewatch_bench` (`tests/stress/benchmark.cpp`) measures end-to-end ingestion and SQLite persistence performance under concurrent load:
+The benchmark target `orvex_bench` (`tests/stress/benchmark.cpp`) measures end-to-end ingestion and SQLite persistence performance under concurrent load:
 
 - **Producers:** 8 concurrent threads
 - **Total Events:** 50,000 `TelemetryEvent`s (6,250 per machine)
@@ -12,14 +12,14 @@ The benchmark target `forgewatch_bench` (`tests/stress/benchmark.cpp`) measures 
 ## Running the Benchmark
 
 ```bash
-cmake -S . -B ~/forgewatch-build -DCMAKE_BUILD_TYPE=Release
-cmake --build ~/forgewatch-build -j4 --target forgewatch_bench
-~/forgewatch-build/forgewatch_bench
+cmake -S . -B ~/orvex-build -DCMAKE_BUILD_TYPE=Release
+cmake --build ~/orvex-build -j4 --target orvex_bench
+~/orvex-build/orvex_bench
 ```
 
 ## Recorded Results
 
-*(Run `forgewatch_bench` on your target machine and record the printed values below.)*
+*(Run `orvex_bench` on your target machine and record the printed values below.)*
 
 | Metric | Measured Value |
 |---|---|

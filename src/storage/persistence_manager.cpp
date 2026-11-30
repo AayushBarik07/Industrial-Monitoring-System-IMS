@@ -1,11 +1,11 @@
-#include "forgewatch/storage/persistence_manager.hpp"
+#include "orvex/storage/persistence_manager.hpp"
 
 #include <nlohmann/json.hpp>
 
 #include <chrono>
 #include <sqlite3.h>
 
-namespace forgewatch::storage {
+namespace orvex::storage {
 
 namespace {
 
@@ -364,4 +364,4 @@ std::uint64_t PersistenceManager::max_alert_id() {
     return max_id;
 }
 
-} // namespace forgewatch::storage
+} // namespace orvex::storage

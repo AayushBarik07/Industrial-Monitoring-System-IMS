@@ -1,6 +1,6 @@
 #pragma once
 
-#include "forgewatch/core/types.hpp"
+#include "orvex/core/types.hpp"
 
 #include <cstdint>
 #include <optional>
@@ -8,7 +8,7 @@
 #include <variant>
 #include <vector>
 
-namespace forgewatch::networking {
+namespace orvex::networking {
 
 struct RegisterMessage {
     core::Machine machine;
@@ -42,4 +42,4 @@ public:
                                         std::string& payload_out);
 };
 
-} // namespace forgewatch::networking
+} // namespace orvex::networking

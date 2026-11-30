@@ -1,6 +1,6 @@
 build/
 *_build/
-forgewatch-build/
+orvex-build/
 cmake-build-*/
 .vscode/
 .idea/

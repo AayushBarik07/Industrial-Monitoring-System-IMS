@@ -4,7 +4,7 @@
 #include <sqlite3.h>
 #include <string>
 
-namespace forgewatch::storage {
+namespace orvex::storage {
 
 class Database {
 public:
@@ -29,4 +29,4 @@ private:
     std::mutex mutex_;
 };
 
-} // namespace forgewatch::storage
+} // namespace orvex::storage

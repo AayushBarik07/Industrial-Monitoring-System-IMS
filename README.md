@@ -7,7 +7,7 @@
 - **Core Domain & Thread-Safe Registry:** `Machine`, `SensorData`, `HealthState` (`Normal`, `Warning`, `Critical`, `Offline`), and `MachineRegistry` protected by `std::shared_mutex`.
 - **Fault Detection & Trend Analysis:** Static multi-sensor thresholds (`FaultDetector`), sliding-window slope/trend detection (`TrendAnalyzer`), deduplicated `AlertManager`, and `FaultInjector` (`Overheat`, `HighVibration`, `PressureSurge`, `MotorStall`).
 - **Concurrent Pipeline:** `BoundedQueue<T>` with backpressure and `ProcessingEngine` worker thread pool tracking atomic throughput and latency metrics.
-- **POSIX Networking:** Non-blocking `poll()`-based `TcpServer` (4-byte length-prefixed JSON framing) and `UdpReceiver` for high-frequency datagrams, plus standalone `forgewatch_sim`.
+- **POSIX Networking:** Non-blocking `poll()`-based `TcpServer` (4-byte length-prefixed JSON framing) and `UdpReceiver` for high-frequency datagrams, plus standalone `orvex_sim`.
 - **SQLite Persistence:** WAL-mode `Database` and dedicated async `PersistenceManager` batching writes inside transactions.
 - **FTXUI Terminal Dashboard & CLI:** 5-section interactive TUI (System Overview, Machine Monitor, Alerts, Machine Details + SQLite history, System Performance) and CLI query flags.
 
@@ -23,14 +23,14 @@
 sudo apt update
 sudo apt install -y build-essential cmake git pkg-config sqlite3 libsqlite3-dev gdb
 
-cmake -S . -B ~/forgewatch-build -DCMAKE_BUILD_TYPE=Release
-cmake --build ~/forgewatch-build -j4
+cmake -S . -B ~/orvex-build -DCMAKE_BUILD_TYPE=Release
+cmake --build ~/orvex-build -j4
 ```
 
 ### Quick Single-Command Demo (Built-in Simulator + TUI)
 
 ```bash
-~/forgewatch-build/forgewatch --simulate 6 --fault M-3:overheat
+~/orvex-build/orvex --simulate 6 --fault M-3:overheat
 ```
 
 **TUI Controls:** `1`–`4` or `Tab` (switch view) · `Up`/`Down` (select) · `a` (acknowledge alert) · `f` (cycle fault injection) · `q` (quit)
@@ -39,33 +39,33 @@ cmake --build ~/forgewatch-build -j4
 
 Terminal 1:
 ```bash
-~/forgewatch-build/forgewatch
+~/orvex-build/orvex
 ```
 Terminal 2:
 ```bash
-~/forgewatch-build/forgewatch_sim --machines 5 --interval-ms 250 --fault M-3:overheat
+~/orvex-build/orvex_sim --machines 5 --interval-ms 250 --fault M-3:overheat
 ```
 
 ### CLI Query Commands
 
 ```bash
-~/forgewatch-build/forgewatch --list-machines
-~/forgewatch-build/forgewatch --status M-3
-~/forgewatch-build/forgewatch --list-alerts --active
-~/forgewatch-build/forgewatch --history M-3 --limit 10
-~/forgewatch-build/forgewatch --ack 1
+~/orvex-build/orvex --list-machines
+~/orvex-build/orvex --status M-3
+~/orvex-build/orvex --list-alerts --active
+~/orvex-build/orvex --history M-3 --limit 10
+~/orvex-build/orvex --ack 1
 ```
 
 ## Testing & Sanitizers
 
 ```bash
-ctest --test-dir ~/forgewatch-build --output-on-failure
-~/forgewatch-build/forgewatch_bench
+ctest --test-dir ~/orvex-build --output-on-failure
+~/orvex-build/orvex_bench
 
 # ASan + UBSan
-cmake -S . -B ~/forgewatch-asan -DFORGEWATCH_ENABLE_ASAN=ON
-cmake --build ~/forgewatch-asan -j4 --target forgewatch_tests
-ctest --test-dir ~/forgewatch-asan --output-on-failure
+cmake -S . -B ~/orvex-asan -DORVEX_ENABLE_ASAN=ON
+cmake --build ~/orvex-asan -j4 --target orvex_tests
+ctest --test-dir ~/orvex-asan --output-on-failure
 ```
 
 ## Architecture & Benchmarks
@@ -77,7 +77,7 @@ ctest --test-dir ~/forgewatch-asan --output-on-failure
 
 ## Resume-Ready Project Description
 
-> **ForgeWatch — Industrial Equipment Monitoring & Fault Detection System (C++17, POSIX Sockets, SQLite, FTXUI)**
+> **ORVEX — Industrial Equipment Monitoring & Fault Detection System (C++17, POSIX Sockets, SQLite, FTXUI)**
 > - Architected a modular C++17 telemetry ingestion and fault-detection platform using non-blocking `poll()` POSIX TCP/UDP servers, a thread-safe `BoundedQueue` with backpressure, and a multi-threaded worker pool.
 > - Implemented threshold and sliding-window trend analysis (`FaultDetector`, `TrendAnalyzer`) with deduplicated alert lifecycle management (`AlertManager`) and offline heartbeat watchdogs.
 > - Built an async batched SQLite persistence layer (WAL mode) and a 5-panel interactive FTXUI terminal dashboard rendering immutable state snapshots without blocking network or worker threads.

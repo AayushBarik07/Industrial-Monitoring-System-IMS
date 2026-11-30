@@ -1,15 +1,15 @@
-#include "forgewatch/storage/database.hpp"
-#include "forgewatch/storage/persistence_manager.hpp"
+#include "orvex/storage/database.hpp"
+#include "orvex/storage/persistence_manager.hpp"
 
 #include <filesystem>
 #include <gtest/gtest.h>
 
 namespace {
 
-using namespace forgewatch;
+using namespace orvex;
 
 TEST(StorageTest, PersistsAndQueriesMachinesReadingsAndAlerts) {
-    const auto db_path = std::filesystem::temp_directory_path() / "forgewatch_unit_test.db";
+    const auto db_path = std::filesystem::temp_directory_path() / "orvex_unit_test.db";
     std::filesystem::remove(db_path);
 
     {

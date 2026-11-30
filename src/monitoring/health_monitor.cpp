@@ -1,9 +1,9 @@
-#include "forgewatch/monitoring/health_monitor.hpp"
+#include "orvex/monitoring/health_monitor.hpp"
 
 #include <array>
 #include <unordered_set>
 
-namespace forgewatch::monitoring {
+namespace orvex::monitoring {
 
 HealthMonitor::HealthMonitor(core::MachineRegistry& registry,
                              AlertManager& alerts,
@@ -62,4 +62,4 @@ std::vector<std::string> HealthMonitor::check_offline_machines(std::int64_t now_
     return newly_offline;
 }
 
-} // namespace forgewatch::monitoring
+} // namespace orvex::monitoring

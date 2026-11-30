@@ -1,6 +1,6 @@
-#include "forgewatch/simulation/fault_injector.hpp"
+#include "orvex/simulation/fault_injector.hpp"
 
-namespace forgewatch::simulation {
+namespace orvex::simulation {
 
 void FaultInjector::set_fault(const std::string& machine_id, FaultType fault) {
     std::lock_guard<std::mutex> lock(mutex_);
@@ -42,4 +42,4 @@ void FaultInjector::apply(const std::string& machine_id, core::SensorData& readi
     }
 }
 
-} // namespace forgewatch::simulation
+} // namespace orvex::simulation

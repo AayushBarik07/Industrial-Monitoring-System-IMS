@@ -1,10 +1,10 @@
-#include "forgewatch/core/machine_registry.hpp"
-#include "forgewatch/monitoring/alert_manager.hpp"
-#include "forgewatch/monitoring/health_monitor.hpp"
-#include "forgewatch/processing/processing_engine.hpp"
-#include "forgewatch/simulation/sensor_generator.hpp"
-#include "forgewatch/storage/database.hpp"
-#include "forgewatch/storage/persistence_manager.hpp"
+#include "orvex/core/machine_registry.hpp"
+#include "orvex/monitoring/alert_manager.hpp"
+#include "orvex/monitoring/health_monitor.hpp"
+#include "orvex/processing/processing_engine.hpp"
+#include "orvex/simulation/sensor_generator.hpp"
+#include "orvex/storage/database.hpp"
+#include "orvex/storage/persistence_manager.hpp"
 
 #include <chrono>
 #include <filesystem>
@@ -13,9 +13,9 @@
 #include <vector>
 
 int main() {
-    using namespace forgewatch;
+    using namespace orvex;
 
-    const auto db_path = std::filesystem::temp_directory_path() / "forgewatch_bench.db";
+    const auto db_path = std::filesystem::temp_directory_path() / "orvex_bench.db";
     std::filesystem::remove(db_path);
 
     storage::Database db(db_path.string());
@@ -76,7 +76,7 @@ int main() {
     const double total_sec = std::chrono::duration<double>(t_db_end - t_start).count();
     const auto stats = engine.metrics();
 
-    std::cout << "=== ForgeWatch Benchmark (50,000 Events, 8 Producers, 4 Workers) ===\n"
+    std::cout << "=== ORVEX Benchmark (50,000 Events, 8 Producers, 4 Workers) ===\n"
               << "Processed Events:  " << stats.processed_count << " / " << kTotalEvents << "\n"
               << "Dropped Events:    " << stats.dropped_count << "\n"
               << "Processing Time:   " << proc_sec << " s\n"

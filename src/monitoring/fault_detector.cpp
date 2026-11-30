@@ -1,8 +1,8 @@
-#include "forgewatch/monitoring/fault_detector.hpp"
+#include "orvex/monitoring/fault_detector.hpp"
 
 #include <sstream>
 
-namespace forgewatch::monitoring {
+namespace orvex::monitoring {
 
 namespace {
 
@@ -99,4 +99,4 @@ DetectionResult FaultDetector::evaluate(const core::SensorData& reading,
     return result;
 }
 
-} // namespace forgewatch::monitoring
+} // namespace orvex::monitoring

@@ -1,15 +1,15 @@
 #pragma once
 
-#include "forgewatch/core/machine_registry.hpp"
-#include "forgewatch/monitoring/alert_manager.hpp"
-#include "forgewatch/monitoring/fault_detector.hpp"
-#include "forgewatch/monitoring/trend_analyzer.hpp"
+#include "orvex/core/machine_registry.hpp"
+#include "orvex/monitoring/alert_manager.hpp"
+#include "orvex/monitoring/fault_detector.hpp"
+#include "orvex/monitoring/trend_analyzer.hpp"
 
 #include <cstdint>
 #include <string>
 #include <vector>
 
-namespace forgewatch::monitoring {
+namespace orvex::monitoring {
 
 class HealthMonitor {
 public:
@@ -30,4 +30,4 @@ private:
     TrendAnalyzer trend_analyzer_;
 };
 
-} // namespace forgewatch::monitoring
+} // namespace orvex::monitoring

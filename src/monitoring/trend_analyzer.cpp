@@ -1,8 +1,8 @@
-#include "forgewatch/monitoring/trend_analyzer.hpp"
+#include "orvex/monitoring/trend_analyzer.hpp"
 
 #include <sstream>
 
-namespace forgewatch::monitoring {
+namespace orvex::monitoring {
 
 TrendAnalyzer::TrendAnalyzer(TrendConfig config) : config_(config) {}
 
@@ -60,4 +60,4 @@ std::vector<FaultFinding> TrendAnalyzer::record_and_check(const std::string& mac
     return findings;
 }
 
-} // namespace forgewatch::monitoring
+} // namespace orvex::monitoring

@@ -5,10 +5,10 @@
 #include <utility>
 #include <vector>
 
-namespace forgewatch::ui {
+namespace orvex::ui {
 
 struct ServerOptions {
-    std::string db_path = "forgewatch.db";
+    std::string db_path = "orvex.db";
     std::uint16_t tcp_port = 9000;
     std::uint16_t udp_port = 9001;
     bool headless = false;
@@ -25,4 +25,4 @@ enum class CliAction {
 
 CliAction handle_cli(int argc, char* argv[], ServerOptions& options);
 
-} // namespace forgewatch::ui
+} // namespace orvex::ui

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "forgewatch/core/types.hpp"
+#include "orvex/core/types.hpp"
 
 #include <cstdint>
 #include <functional>
@@ -8,7 +8,7 @@
 #include <string>
 #include <vector>
 
-namespace forgewatch::monitoring {
+namespace orvex::monitoring {
 
 struct Alert {
     std::uint64_t id = 0;
@@ -52,4 +52,4 @@ private:
     AlertCallback on_change_;
 };
 
-} // namespace forgewatch::monitoring
+} // namespace orvex::monitoring

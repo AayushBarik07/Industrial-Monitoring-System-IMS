@@ -1,11 +1,11 @@
 #pragma once
 
-#include "forgewatch/core/types.hpp"
+#include "orvex/core/types.hpp"
 
 #include <string>
 #include <vector>
 
-namespace forgewatch::monitoring {
+namespace orvex::monitoring {
 
 struct FaultFinding {
     core::HealthState severity = core::HealthState::Normal;
@@ -24,4 +24,4 @@ public:
                              const core::MachineThresholds& thresholds) const;
 };
 
-} // namespace forgewatch::monitoring
+} // namespace orvex::monitoring

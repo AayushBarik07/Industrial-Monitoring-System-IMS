@@ -1,12 +1,12 @@
-#include "forgewatch/core/machine_registry.hpp"
-#include "forgewatch/monitoring/alert_manager.hpp"
-#include "forgewatch/monitoring/health_monitor.hpp"
-#include "forgewatch/networking/message_parser.hpp"
-#include "forgewatch/networking/tcp_server.hpp"
-#include "forgewatch/networking/udp_receiver.hpp"
-#include "forgewatch/processing/processing_engine.hpp"
-#include "forgewatch/storage/database.hpp"
-#include "forgewatch/storage/persistence_manager.hpp"
+#include "orvex/core/machine_registry.hpp"
+#include "orvex/monitoring/alert_manager.hpp"
+#include "orvex/monitoring/health_monitor.hpp"
+#include "orvex/networking/message_parser.hpp"
+#include "orvex/networking/tcp_server.hpp"
+#include "orvex/networking/udp_receiver.hpp"
+#include "orvex/processing/processing_engine.hpp"
+#include "orvex/storage/database.hpp"
+#include "orvex/storage/persistence_manager.hpp"
 
 #include <arpa/inet.h>
 #include <netinet/in.h>
@@ -20,10 +20,10 @@
 
 namespace {
 
-using namespace forgewatch;
+using namespace orvex;
 
 TEST(PipelineIntegrationTest, TcpRegisterAndUdpTelemetryPersistToSqlite) {
-    const auto db_path = std::filesystem::temp_directory_path() / "forgewatch_integ_test.db";
+    const auto db_path = std::filesystem::temp_directory_path() / "orvex_integ_test.db";
     std::filesystem::remove(db_path);
 
     {

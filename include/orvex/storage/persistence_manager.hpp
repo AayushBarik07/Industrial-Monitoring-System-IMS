@@ -1,8 +1,8 @@
 #pragma once
 
-#include "forgewatch/core/types.hpp"
-#include "forgewatch/monitoring/alert_manager.hpp"
-#include "forgewatch/storage/database.hpp"
+#include "orvex/core/types.hpp"
+#include "orvex/monitoring/alert_manager.hpp"
+#include "orvex/storage/database.hpp"
 
 #include <atomic>
 #include <condition_variable>
@@ -13,7 +13,7 @@
 #include <thread>
 #include <vector>
 
-namespace forgewatch::storage {
+namespace orvex::storage {
 
 class PersistenceManager {
 public:
@@ -63,4 +63,4 @@ private:
     std::atomic<std::uint64_t> persisted_readings_{0};
 };
 
-} // namespace forgewatch::storage
+} // namespace orvex::storage
