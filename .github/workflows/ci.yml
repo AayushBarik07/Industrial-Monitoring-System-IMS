@@ -1,0 +1,46 @@
+name: ForgeWatch CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake g++ libsqlite3-dev
+
+      - name: Configure (Release)
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build all targets
+        run: cmake --build build -j$(nproc)
+
+      - name: Run GoogleTest suite
+        run: ctest --test-dir build --output-on-failure
+
+  sanitizers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake g++ libsqlite3-dev
+
+      - name: Configure (ASan + UBSan)
+        run: cmake -S . -B build-asan -DFORGEWATCH_ENABLE_ASAN=ON
+
+      - name: Build tests
+        run: cmake --build build-asan -j$(nproc) --target forgewatch_tests
+
+      - name: Run tests under ASan + UBSan
+        run: ctest --test-dir build-asan --output-on-failure

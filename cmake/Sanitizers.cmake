@@ -1,0 +1,16 @@
+option(FORGEWATCH_ENABLE_ASAN "Enable AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
+option(FORGEWATCH_ENABLE_TSAN "Enable ThreadSanitizer" OFF)
+
+function(forgewatch_apply_sanitizers target_name)
+    if(FORGEWATCH_ENABLE_ASAN AND FORGEWATCH_ENABLE_TSAN)
+        message(FATAL_ERROR "Cannot enable both ASan and TSan simultaneously.")
+    endif()
+
+    if(FORGEWATCH_ENABLE_ASAN)
+        target_compile_options(${target_name} PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer -g)
+        target_link_options(${target_name} PRIVATE -fsanitize=address,undefined)
+    elseif(FORGEWATCH_ENABLE_TSAN)
+        target_compile_options(${target_name} PRIVATE -fsanitize=thread -fno-omit-frame-pointer -g)
+        target_link_options(${target_name} PRIVATE -fsanitize=thread)
+    endif()
+endfunction()

@@ -1,0 +1,13 @@
+build/
+*_build/
+forgewatch-build/
+cmake-build-*/
+.vscode/
+.idea/
+*.db
+*.db-wal
+*.db-shm
+logs/
+*.log
+.DS_Store
+Thumbs.db
