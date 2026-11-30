@@ -17,15 +17,23 @@ cmake --build ~/orvex-build -j4 --target orvex_bench
 ~/orvex-build/orvex_bench
 ```
 
+## Test Environment
+
+- **CPU:** AMD Ryzen 5 3500U with Radeon Vega Mobile Gfx (8 CPUs)
+- **RAM:** 2.8 GiB (WSL2)
+- **OS:** Ubuntu 26.04 LTS (WSL2)
+- **Compiler:** `g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0`
+- **CMake Build Type:** `Release`
+
 ## Recorded Results
 
-*(Run `orvex_bench` on your target machine and record the printed values below.)*
+Median across 5 consecutive runs:
 
-| Metric | Measured Value |
+| Metric | Median Value |
 |---|---|
-| Processed Events | `50000 / 50000` (expected) |
-| Dropped Events | `0` (expected) |
-| Pipeline Throughput | `_TBD_ events/sec` |
-| Avg Processing Latency | `_TBD_ us` |
-| Max Processing Latency | `_TBD_ us` |
-| SQLite Persistence Throughput | `_TBD_ rows/sec` |
+| Processed Events | `50000 / 50000` |
+| Dropped Events | `0` |
+| Pipeline Throughput | `104910 events/sec` |
+| SQLite Persistence Throughput | `98199 rows/sec` |
+
+Observed min–max range across the 5 runs: Pipeline Throughput `96463 – 109450 events/sec`, SQLite Persistence Throughput `91991 – 102072 rows/sec`.
