@@ -1,0 +1,12 @@
+services:
+  bridge:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      - ORVEX_DB=/data/orvex.db
+    volumes:
+      - ../orvex.db:/data/orvex.db
+      - ../orvex.db-wal:/data/orvex.db-wal
+      - ../orvex.db-shm:/data/orvex.db-shm
+    restart: unless-stopped

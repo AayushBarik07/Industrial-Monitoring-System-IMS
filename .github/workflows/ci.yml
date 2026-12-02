@@ -44,3 +44,29 @@ jobs:
 
       - name: Run tests under ASan + UBSan
         run: ctest --test-dir build-asan --output-on-failure
+
+  dashboard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install backend dependencies and run pytest
+        working-directory: dashboard/backend
+        run: |
+          pip install -r requirements.txt
+          python -m pytest -v
+
+      - name: Install frontend dependencies, lint, and build
+        working-directory: dashboard/frontend
+        run: |
+          npm ci
+          npm run lint
+          npm run build
