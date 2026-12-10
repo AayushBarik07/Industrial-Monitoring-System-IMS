@@ -76,4 +76,6 @@ flowchart LR
 
 ## Screenshots
 
-*(Add screenshots after running `./dashboard/scripts/demo.sh`.)*
+![ORVEX Web Overview](../docs/screenshots/web_overview.png)
+![ORVEX Machine Monitor](../docs/screenshots/web_machines.png)
+![ORVEX Machine Details](../docs/screenshots/web_machine_details.jpg)

@@ -122,6 +122,24 @@ cd ../frontend && npm run lint && npm run build
 
 ---
 
+## Screenshots
+
+### Real-Time Web Control Room (`dashboard/`)
+| Overview | Machine Monitor |
+|---|---|
+| ![ORVEX Web Overview](docs/screenshots/web_overview.png) | ![ORVEX Machine Monitor](docs/screenshots/web_machines.png) |
+
+![ORVEX Machine Details](docs/screenshots/web_machine_details.jpg)
+
+### C++17 FTXUI Terminal Dashboard & Verification
+| TUI Machine Monitor | TUI System Performance |
+|---|---|
+| ![ORVEX TUI Monitor](docs/screenshots/tui_monitor.png) | ![ORVEX TUI Performance](docs/screenshots/tui_performance.png) |
+
+![ORVEX Benchmark and ASan Tests](docs/screenshots/benchmarks_and_tests.jpg)
+
+---
+
 ## Resume-Ready Project Description
 
 > **ORVEX — Industrial Equipment Monitoring & Fault Detection System (C++17, POSIX Sockets, SQLite, FTXUI, FastAPI, React)**
