@@ -138,12 +138,3 @@ cd ../frontend && npm run lint && npm run build
 
 ![ORVEX Benchmark and ASan Tests](docs/screenshots/benchmarks_and_tests.jpg)
 
----
-
-## Resume-Ready Project Description
-
-> **ORVEX — Industrial Equipment Monitoring & Fault Detection System (C++17, POSIX Sockets, SQLite, FTXUI, FastAPI, React)**
-> - Architected a modular C++17 telemetry ingestion and fault-detection platform using non-blocking `poll()` POSIX TCP/UDP servers, a thread-safe `BoundedQueue` with backpressure, and a multi-threaded worker pool (`104,910 events/sec` median throughput).
-> - Implemented multi-sensor threshold classification and sliding-window two-half trend analysis (`FaultDetector`, `TrendAnalyzer`) with keyed alert deduplication (`AlertManager`) and heartbeat offline watchdogs.
-> - Built an async batched SQLite WAL persistence layer (`98,199 rows/sec` median throughput) alongside a 5-panel FTXUI terminal dashboard and a real-time FastAPI/WebSocket + React web control room.
-> - Verified correctness and memory/thread safety with 16 GoogleTest unit/integration tests, 8 FastAPI pytest tests, AddressSanitizer/UBSan, and GitHub Actions CI.
