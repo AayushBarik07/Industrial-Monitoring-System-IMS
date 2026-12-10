@@ -44,6 +44,34 @@ It simulates industrial equipment (`temperature`, `vibration`, `pressure`, `RPM`
 
 ---
 
+## System Architecture
+
+```mermaid
+flowchart LR
+    SIM["orvex_sim (TCP + UDP Clients)"] -->|"TCP :9000 (Register / Control)"| TCP["TcpServer (poll)"]
+    SIM -->|"UDP :9001 (Telemetry JSON)"| UDP["UdpReceiver (poll)"]
+
+    TCP -->|"Register"| REG["Core::MachineRegistry"]
+    TCP -->|"TelemetryEvent"| QUEUE["Processing::BoundedQueue"]
+    UDP -->|"try_submit (Backpressure)"| QUEUE
+
+    QUEUE -->|"Pop"| WORKERS["ProcessingEngine (Worker Pool)"]
+    WORKERS -->|"evaluate + trends"| MON["Monitoring::HealthMonitor"]
+    MON -->|"FaultDetector + TrendAnalyzer"| ALERTS["Monitoring::AlertManager"]
+    MON -->|"Update Health"| REG
+
+    WORKERS -->|"Async Enqueue"| DBQ["Storage::PersistenceManager"]
+    ALERTS -->|"on_change"| DBQ
+    DBQ -->|"Batched TX (WAL)"| SQLITE[("orvex.db (SQLite)")]
+
+    REG -.->|"Immutable Snapshots"| TUI["FTXUI Terminal Dashboard"]
+    ALERTS -.->|"Immutable Snapshots"| TUI
+    SQLITE -->|"Read-Only Poll (500ms)"| API["FastAPI + WebSocket (:8000)"]
+    API -->|"REST + /ws"| WEB["React Web Control Room (:5173)"]
+```
+
+---
+
 ## Build & Run (Ubuntu / WSL2)
 
 ### 1. Build the C++ Engine
